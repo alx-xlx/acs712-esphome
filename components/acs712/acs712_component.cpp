@@ -6,7 +6,7 @@ namespace acs712 {
 void ACS712Sensor::setup() {
   // Calibrate the zero-current ADC midpoint at startup.
   // Make sure no current is flowing while the ESP32 boots.
-  acs_.autoMidPointDC(100);
+  acs_.autoMidPointDC(1000);
   ESP_LOGD("acs712", "MidPoint: %d", acs_.getMidPoint());
 }
 
