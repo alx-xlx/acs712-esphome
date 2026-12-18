@@ -12,6 +12,8 @@ void ACS712Sensor::setup() {
 }
 
 void ACS712Sensor::update() {
+  ESP_LOGD("acs712", "MidPoint: %d", acs_.getMidPoint());
+
   float average = 0;
   const int count = 20;
 
