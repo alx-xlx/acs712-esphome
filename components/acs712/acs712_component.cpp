@@ -4,16 +4,20 @@ namespace esphome {
 namespace acs712 {
 
 void ACS712Sensor::setup() {
-  acs_.autoMidPoint();
+  // Calibrate the zero-current ADC midpoint at startup.
+  // Make sure no current is flowing while the ESP32 boots.
+  acs_.autoMidPointDC(100);
   ESP_LOGD("acs712", "MidPoint: %d", acs_.getMidPoint());
 }
 
 void ACS712Sensor::update() {
   float average = 0;
-  int count = 5;
+  const int count = 20;
+
   for (int i = 0; i < count; i++) {
-    average += acs_.mA_AC();
+    average += acs_.mA_DC(10);
   }
+
   float amps = average / count / 1000.0;
   current_sensor->publish_state(amps);
   power_sensor->publish_state(amps * line_voltage_);
